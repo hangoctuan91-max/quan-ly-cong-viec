@@ -32,4 +32,4 @@ with zipfile.ZipFile(os.path.join(BC, "payload.zip"), "w", zipfile.ZIP_DEFLATED)
 print("payload.zip:", os.path.getsize(os.path.join(BC, "payload.zip")) // 1024, "KB")
 chay(sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--distpath", os.path.join(BC, "dist"),
      "--workpath", os.path.join(LAM, "work_cai"), os.path.join(BC, "CaiDat_QuanLyCongViec.spec"))
-print("XONG:", os.path.join(BC, "dist", "CaiDat_QuanLyCongViec_1.0.14.exe"))
+print("XONG:", os.path.join(BC, "dist", "CaiDat_QuanLyCongViec_1.0.15.exe"))

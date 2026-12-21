@@ -65,6 +65,10 @@ class XuLy(BaseHTTPRequestHandler):
     def _tien_ich(self):
         return (self.headers.get("Origin") or "").startswith("chrome-extension://")
 
+    def _ngoai_bi_chan(self):
+        """Máy khác trong mạng chỉ dùng được giao diện khi bật 'Cho máy khác trong mạng LAN'; còn lại chỉ /lan/* (có khóa)."""
+        return not self._dia_phuong() and not C.cau_hinh("cho_lan", False)
+
     def _hop_le(self):
         """Chặn trang web lạ: Host phải là máy này / IP LAN; có Origin thì phải cùng nguồn hoặc là tiện ích Chrome."""
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
@@ -100,7 +104,7 @@ class XuLy(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
         p = u.path
-        if not self._hop_le():
+        if not self._hop_le() or self._ngoai_bi_chan():
             return self._gui(403, {"ok": False, "loi": "không cho phép"})
         try:
             if p in ("/", "/index.html"):
@@ -139,7 +143,9 @@ class XuLy(BaseHTTPRequestHandler):
     def do_POST(self):
         u = urllib.parse.urlparse(self.path)
         p = u.path
-        if not self._hop_le():
+        if p.startswith("/lan/"):   # máy cùng mạng gọi nhau (không qua trình duyệt -> không có Origin)
+            return self._lan(p[5:])
+        if not self._hop_le() or self._ngoai_bi_chan():
             return self._gui(403, {"ok": False, "loi": "không cho phép (trang web khác không được gọi phần mềm)"})
         try:
             dai = int(self.headers.get("Content-Length") or 0)
@@ -162,6 +168,17 @@ class XuLy(BaseHTTPRequestHandler):
             self._gui(403, {"ok": False, "loi": str(e)})
         except Exception as e:  # noqa: BLE001
             C.ghi_nhat_ky("may_chu", "lỗi API", {"lenh": p, "loi": str(e), "vet": traceback.format_exc()[-800:]})
+            self._gui(200, {"ok": False, "loi": str(e)})
+
+    def _lan(self, lenh):
+        import lan
+        dai = int(self.headers.get("Content-Length") or 0)
+        if self.headers.get("Origin") or dai > 1024 * 1024:
+            return self._gui(403, {"ok": False, "loi": "không cho phép"})
+        try:
+            body = json.loads(self.rfile.read(dai).decode("utf-8") or "{}") if dai else {}
+            self._gui(200, {"ok": True, "ket_qua": lan.xu_ly(lenh, body, self.client_address[0])})
+        except Exception as e:  # noqa: BLE001
             self._gui(200, {"ok": False, "loi": str(e)})
 
     def _lenh(self, ten, body):
@@ -198,6 +215,11 @@ class XuLy(BaseHTTPRequestHandler):
                 raise PermissionError("chỉ người quản trị")
             return C.gui_email([body.get("den") or n.get("email")], "Thử email nhắc việc – " + C.TEN,
                                "Email nhắc việc của Phần mềm Quản lý công việc đã hoạt động.")
+        if ten in ("lan_ds", "lan_moi", "lan_dong_y", "lan_ngat"):
+            if not self._dia_phuong():
+                raise PermissionError("chỉ làm trên chính máy này")
+            import lan
+            return lan.ds() if ten == "lan_ds" else getattr(lan, ten[4:])(str(body.get("ma") or ""))
         if ten == "cho_lan":
             if not self._dia_phuong() or n.get("vai_tro") != "quan_tri":
                 raise PermissionError("chỉ người quản trị trên máy chủ")
@@ -285,13 +307,17 @@ class Nen:
 
 def tao(cong=None, bao=None, nen=True):
     """-> (server, nen). Gọi server.serve_forever() trong luồng riêng."""
-    host = "0.0.0.0" if C.cau_hinh("cho_lan", False) else "127.0.0.1"
+    lan_bat = C.cau_hinh("lan_tu_tim", True)   # máy cùng mạng tự tìm thấy nhau (lan.py)
+    host = "0.0.0.0" if C.cau_hinh("cho_lan", False) or lan_bat else "127.0.0.1"
     sv = ThreadingHTTPServer((host, int(cong or C.CONG)), XuLy)
     sv.daemon_threads = True
     n = Nen(bao)
     if nen:
         threading.Thread(target=n.chay, daemon=True).start()
         threading.Thread(target=n.cau_noi, daemon=True).start()
+        if lan_bat:
+            import lan
+            threading.Thread(target=lan.chay, args=(n.dung,), daemon=True).start()
     return sv, n
 
 

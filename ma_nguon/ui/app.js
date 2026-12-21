@@ -737,7 +737,24 @@ async function hop_ban_be() {
     $$("[data-chat]", m).forEach(b => b.onclick = async () => { const g = await lam(() => api("tao_nhom", {ten: "", thanh_vien: [b.dataset.chat], loai: "rieng"}));
       dong_modal(); location.hash = "chat/" + g.id; });
   };
-  modal(`<h3>👥 Bạn bè</h3><div class="cot"><div class="hang"><input name="email" type="email" class="gian" placeholder="Tìm bằng email (người dùng hoặc nick Claude)">
+  const ve_lan = async m => {
+    if ($("#modal").classList.contains("an") || !$("#bb-lan", m)) return;
+    const ds = await api("lan_ds", {}).catch(() => null);
+    const o = $("#bb-lan", m);
+    if (!o || !ds) return;
+    const nut = x => ({chua: `<button class="nut nho chinh" data-lan-moi="${x.ma}">🤝 Làm việc cùng</button>`,
+      moi_den: `<button class="nut nho chinh" data-lan-dong-y="${x.ma}">Đồng ý</button><button class="nut nho" data-lan-ngat="${x.ma}">Từ chối</button>`,
+      cho: `<i>Chờ máy kia đồng ý</i> <button class="nut nho" data-lan-ngat="${x.ma}">Hủy</button>`,
+      ok: `<i>${x.truc_tuyen ? (x.loi ? "⚠ chưa nối được" : "✔ Đang làm việc cùng") : "Máy kia đang tắt"}</i> <button class="nut nho" data-lan-ngat="${x.ma}" title="Ngừng làm việc cùng">✕</button>`})[x.trang_thai] || "";
+    o.innerHTML = `<h4>📡 Máy cùng mạng Wi-Fi / LAN (${ds.length})</h4>` + (ds.map(x => `<div class="hang dong-ban"><div class="gian"><b>${esc(x.ten || "Máy " + x.ip)}</b>
+      <div class="nho mo">${esc(x.email || "")} · ${esc(x.ip)}${x.loi && x.trang_thai === "ok" ? " · " + esc(x.loi) : ""}</div></div>${nut(x)}</div>`).join("")
+      || '<div class="trong nho">Chưa thấy máy nào – máy kia cần mở Quản lý công việc (bản 1.0.15 trở lên), cùng Wi-Fi. Lần đầu Windows hỏi tường lửa: bấm Cho phép (Allow).</div>');
+    $$("[data-lan-moi]", o).forEach(b => b.onclick = async () => { await lam(() => api("lan_moi", {ma: b.dataset.lanMoi}), "Đã gửi – chờ máy kia bấm Đồng ý"); ve_lan(m); });
+    $$("[data-lan-dong-y]", o).forEach(b => b.onclick = async () => { await lam(() => api("lan_dong_y", {ma: b.dataset.lanDongY}), "Đã đồng ý – hai máy bắt đầu làm việc cùng"); ve_lan(m); });
+    $$("[data-lan-ngat]", o).forEach(b => b.onclick = async () => { await lam(() => api("lan_ngat", {ma: b.dataset.lanNgat})); ve_lan(m); });
+    setTimeout(() => ve_lan(m), 4000);
+  };
+  modal(`<h3>👥 Bạn bè</h3><div class="cot"><div id="bb-lan"></div><div class="hang"><input name="email" type="email" class="gian" placeholder="Tìm bằng email (người dùng hoặc nick Claude)">
     <button class="nut chinh" id="bb-tim">Tìm</button></div><div id="bb-kq"></div>
     <div class="nho mo">Email của bạn: <b>${esc(S.toi.email || "chưa đặt")}</b> – đặt ở Cấu hình → Tài khoản để người khác tìm thấy bạn. Nick Claude tự đặt email qua MCP (ban_be dat_email).</div>
     <div id="bb-ds"><div class="trong">Đang tải…</div></div></div>`, m => {
@@ -752,7 +769,7 @@ async function hop_ban_be() {
       $$("#bb-kq [data-dong-y]", m).forEach(b => b.onclick = async () => { await lam(() => api("chap_nhan_ket_ban", {nguoi_moi: b.dataset.dongY}), "Đã là bạn bè"); tim(); ve(m); });
     };
     $("#bb-tim", m).onclick = tim; $("[name=email]", m).onkeydown = e => { if (e.key === "Enter") tim(); };
-    ve(m);
+    ve(m); if (!ON()) ve_lan(m);
   });
 }
 

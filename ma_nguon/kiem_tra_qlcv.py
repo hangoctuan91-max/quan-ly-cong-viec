@@ -295,6 +295,21 @@ kt("chặn đổi tên miền (DNS rebinding)", post({"Host": "la.example:8770"}
 _r = post({"Origin": "chrome-extension://x"})[1]
 kt("tiện ích Chrome chưa đăng nhập bị từ chối", not _r["ok"] and "đăng nhập" in _r["loi"])
 kt("giao diện cùng nguồn chạy được", post({"Origin": f"http://127.0.0.1:{sv.server_port}"})[1]["ok"])
+# máy cùng mạng (lan.py): /lan/* không nhận trình duyệt, không có khóa thì không lấy được dữ liệu
+import lan  # noqa: E402
+_rq = lambda h, body: urllib.request.Request(f"http://127.0.0.1:{sv.server_port}/lan/lay", json.dumps(body).encode(), h)  # noqa: E731
+with urllib.request.urlopen(_rq({"Content-Type": "application/json"}, {"ma": "xyz", "khoa": "sai"})) as _r:
+    kt("LAN: không có khóa -> không lấy được dữ liệu", not json.loads(_r.read())["ok"])
+try:
+    urllib.request.urlopen(_rq({"Origin": "https://la.example"}, {"ma": "xyz"}))
+    kt("LAN: chặn trình duyệt", False)
+except urllib.error.HTTPError as e:
+    kt("LAN: chặn trình duyệt", e.code == 403)
+kt("LAN: bỏ qua gói của chính mình", lan.nhan_tin(json.dumps({"qlcv": "lan1", "ma": C._ma_may()}).encode(), "1.2.3.4") is None)  # noqa: SLF001
+kt("LAN: nghe thấy máy khác", lan.nhan_tin(json.dumps({"qlcv": "lan1", "ma": "may_b", "ten": "B"}).encode(), "1.2.3.4") == "may_b")
+_moi = lan.doi_ma_chu()
+kt("LAN: chủ máy đổi khỏi mã 'chu'", _moi and C.cau_hinh("nguoi_may_nay") == _moi and C.nguoi(_moi)["vai_tro"] == "quan_tri")
+kt("LAN: gói gửi máy khác không có người 'chu'", all(r["id"] != "chu" for r in lan.xuat_cho_may_khac()["nguoi"]))
 sv.shutdown()
 
 print(f"\n{'ALL OK' if not LOI else 'CÓ LỖI: ' + ', '.join(LOI)}  (dữ liệu tạm: {T})")
