@@ -4,7 +4,7 @@ import os
 a = Analysis([os.path.join(SPECPATH, 'app.py')], pathex=[SPECPATH], binaries=[],
              datas=[(os.path.join(SPECPATH, 'hinh'), 'hinh'), (os.path.join(SPECPATH, 'ui'), 'ui')],
              hiddenimports=['api', 'cong_viec', 'tu_dong', 'may_chu', 'mcp_server', 'he_thong', 'khay', 'ghi_chu_noi', 'go_cai', 'cap_nhat',
-                            'ban_quyen', 'ket_noi_claude', 'bo_nao_chung', 'ai_khac', 'smtplib', 'email.mime.text',
+                            'ket_noi_claude', 'bo_nao_chung', 'ai_khac', 'smtplib', 'email.mime.text',
                             'cryptography.hazmat.primitives.asymmetric.ed25519', 'cryptography.hazmat.primitives.serialization'],
              excludes=['numpy', 'pandas', 'matplotlib', 'scipy', 'IPython', 'PIL'],
              noarchive=False, optimize=2)

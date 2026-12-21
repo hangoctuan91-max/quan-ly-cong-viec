@@ -121,20 +121,8 @@ def mcp_chay_thu():
 
 # ---------------- bản quyền ----------------
 def ban_quyen():
-    import ban_quyen as B
-    t = B.trang_thai()
-    t.pop("dung_thu", None) if isinstance(t.get("dung_thu"), bool) else None
-    return t
-
-
-def kich_hoat(email, seri):
-    import ban_quyen as B
-    return B.kich_hoat(email, seri)
-
-
-def gui_yeu_cau(email):
-    import ban_quyen as B
-    return B.gui_yeu_cau(email)
+    """Phần mềm miễn phí, mã nguồn mở (MIT): không dùng thử, không seri."""
+    return {"hop_le": True, "mien_phi": True, "ly_do": "Miễn phí – mã nguồn mở (MIT)"}
 
 
 # ---------------- cập nhật ----------------
@@ -193,7 +181,7 @@ LENH = {
     "claude_dang_nhap": claude_dang_nhap, "claude_dang_xuat": claude_dang_xuat, "mo_claude_desktop": mo_claude_desktop,
     "mcp_trang_thai": mcp_trang_thai, "mcp_ket_noi": mcp_ket_noi, "mcp_go": mcp_go, "mcp_chay_thu": mcp_chay_thu,
     "ai_khac": lambda viec, ai="claude": ai_khac.lam(viec, ai, TOI), "ai_khac_trang_thai": lambda: ai_khac.tong_hop(TOI),
-    "ban_quyen": ban_quyen, "kich_hoat": kich_hoat, "gui_yeu_cau": gui_yeu_cau, "kiem_tra_ban_moi": kiem_tra_ban_moi,
+    "ban_quyen": ban_quyen, "kiem_tra_ban_moi": kiem_tra_ban_moi,
     "cai_ban_moi": cai_ban_moi, "cap_nhat_lien_quan": cap_nhat_lien_quan,
 }
 # chỉ máy chủ (người ngồi trước máy) được làm – không cho máy khác trong LAN / điện thoại

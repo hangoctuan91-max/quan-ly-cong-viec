@@ -419,9 +419,6 @@ TOOLS = {
 def call(name, args):
     if name not in TOOLS:
         raise ValueError(f"không có công cụ {name}")
-    import ban_quyen
-    if name not in ("lien_thong", "cap_nhat_phan_mem") and not ban_quyen.hop_le():
-        raise PermissionError(ban_quyen.loi_khoa())
     kq = TOOLS[name][0](**(args or {}))
     if name != "lien_thong":
         kq = bnc.kem_huong_dan(TOI, name, kq)

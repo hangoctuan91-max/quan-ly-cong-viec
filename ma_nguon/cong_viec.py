@@ -24,7 +24,7 @@ import uuid
 
 TOI = "quan-ly-cong-viec"
 TEN = "Phần mềm Quản lý công việc"
-PHIEN_BAN = "1.0.13"
+PHIEN_BAN = "1.0.14"
 CONG = 8770
 COT_MAC_DINH = [{"id": "chua_lam", "ten": "Chưa làm", "mau": "#475569"}, {"id": "dang_lam", "ten": "Đang làm", "mau": "#2563eb"},
                 {"id": "cho_khach", "ten": "Chờ khách hàng", "mau": "#c2410c"},

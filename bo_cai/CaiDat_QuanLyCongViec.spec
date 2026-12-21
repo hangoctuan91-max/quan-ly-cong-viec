@@ -9,6 +9,6 @@ a = Analysis([os.path.join(SPECPATH, 'cai_dat.py')], pathex=[SPECPATH, MA], bina
              excludes=['numpy', 'pandas', 'PIL', 'matplotlib', 'openpyxl', 'lxml', 'cryptography', 'pymupdf', 'fitz'],
              noarchive=False, optimize=2)
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='CaiDat_QuanLyCongViec_1.0.13', debug=False, strip=False,
+exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='CaiDat_QuanLyCongViec_1.0.14', debug=False, strip=False,
           upx=False, runtime_tmpdir=None, console=False, version=os.path.join(SPECPATH, 'version_info.txt'),
           icon=os.path.join(MA, 'hinh', 'qlcv.ico'))

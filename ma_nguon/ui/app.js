@@ -1444,7 +1444,7 @@ async function ve_he_thong(nhanh) {
   let t;
   try { t = await api("he_thong/trang_thai", {nhanh}); } catch (e) { k.innerHTML = `<span class="loi">${esc(e.message)}</span>`; return; }
   if (!$("#ht-than")) return;
-  const bq = t.ban_quyen || {}, c = t.claude || {}, mcp = t.mcp || {};
+  const c = t.claude || {}, mcp = t.mcp || {};
   const dong = (tt, lop, nut) => `<div class="dong-cfg"><span class="tt ${lop}">${tt}</span>${nut}</div>`;
   const n = (lenh, chu, xac) => `<button class="nut nho" data-ht="${lenh}" ${xac ? `data-xac="${esc(xac)}"` : ""}>${chu}</button>`;
   const mcp_ok = Object.keys(mcp).filter(x => mcp[x]);
@@ -1463,8 +1463,7 @@ async function ve_he_thong(nhanh) {
       a.dang_nhap && a.mcp === "da" ? "ok" : a.co_cai === false ? "" : "vang",
       n(`ai_khac:dang_nhap:${a.ai}`, "Đăng nhập") + n(`ai_khac:dang_xuat:${a.ai}`, "Đăng xuất / đổi tài khoản") +
       n(`ai_khac:ket_noi:${a.ai}`, "Kết nối MCP") + n(`ai_khac:go:${a.ai}`, "Gỡ MCP") + n("lai", "Kiểm tra lại"))),
-    dong(bq.ban_quyen ? `Bản quyền: ✔ ${esc(bq.email || "")} – vĩnh viễn – máy ${esc(bq.ten_may || "")} (${esc(bq.ma_may || "")})` : `Bản quyền: ${bq.hop_le ? "⏳" : "✖"} ${esc(bq.ly_do || "")} – máy ${esc(bq.ten_may || "")} (${esc(bq.ma_may || "")})`,
-      bq.ban_quyen ? "ok" : bq.hop_le ? "vang" : "xau", n("ban_quyen_hop", "Bản quyền…")),
+    dong("Miễn phí – mã nguồn mở (MIT)", "ok", ""),
     `<div class="hang" style="margin-top:10px">${n("cap_nhat_lien_quan", "Kiểm tra cập nhật phần mềm liên quan")}${n("kiem_tra_ban_moi", "Kiểm tra bản mới của phần mềm này")}</div>`
   ].join("");
   $("#ht-kd").onchange = e => lam(() => api("he_thong/dat_khoi_dong", {bat: e.target.checked}), e.target.checked ? "Đã bật khởi động cùng Windows" : "Đã tắt khởi động cùng Windows");
@@ -1473,7 +1472,6 @@ async function ve_he_thong(nhanh) {
     const l = b.dataset.ht;
     if (b.dataset.xac && !await hoi(b.dataset.xac)) return;
     if (l === "lai") return ve_he_thong(false);
-    if (l === "ban_quyen_hop") return hop_ban_quyen(bq);
     b.disabled = true;
     try {
       let r;
@@ -1489,16 +1487,6 @@ async function ve_he_thong(nhanh) {
     } catch (e) { bao(e.message, 1); } finally { b.disabled = false; }
   });
 }
-function hop_ban_quyen(bq) {
-  modal(`<h3>Bản quyền</h3><p>${esc(bq.ly_do || "")}</p><table class="bang-ds"><tbody><tr><td>Tên máy</td><td>${esc(bq.ten_may || "")}</td></tr><tr><td>Mã máy</td><td><code>${esc(bq.ma_may || "")}</code></td></tr></tbody></table>
-    <p class="mo nho">Seri Kết nối Kế toán / Bảng lương đã cấp cho cùng email + máy này cũng dùng được (phần mềm tự nhận). Chưa có: nhập email → Gửi mã yêu cầu → nhận seri → Kích hoạt.</p>
-    <div class="cot"><label>Email<input name="email" value="${esc(bq.email || "")}"></label><div class="hang"><button class="nut" id="gui-yc">Gửi mã yêu cầu</button></div>
-    <label>Seri<input name="seri"></label><button class="nut chinh" id="kh">Kích hoạt</button></div>`, m => {
-    $("#gui-yc", m).onclick = () => lam(() => api("he_thong/gui_yeu_cau", {email: $("[name=email]", m).value}), "Đã gửi / mở thư soạn sẵn");
-    $("#kh", m).onclick = async () => { await lam(() => api("he_thong/kich_hoat", {email: $("[name=email]", m).value, seri: $("[name=seri]", m).value}), "Đã kích hoạt bản quyền"); dong_modal(); ve_he_thong(true); };
-  });
-}
-
 /* ---------------- thông báo ---------------- */
 async function kiem_thong_bao() {
   const ds = await api("ds_thong_bao", {n: 40}).catch(() => null); if (!ds) return;

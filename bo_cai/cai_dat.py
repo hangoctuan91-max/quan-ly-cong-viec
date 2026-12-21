@@ -19,7 +19,7 @@ if not getattr(sys, "frozen", False):
 import bo_nao_chung as bnc  # noqa: E402
 
 TEN = "Phần mềm Quản lý công việc"
-PHIEN_BAN = "1.0.13"
+PHIEN_BAN = "1.0.14"
 EXE = "QuanLyCongViec.exe"
 TOI = "quan-ly-cong-viec"
 REG = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\QuanLyCongViec"
