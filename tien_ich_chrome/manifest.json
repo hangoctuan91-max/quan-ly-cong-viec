@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Quản lý công việc – 3TTAX",
+  "short_name": "QLCV 3TTAX",
+  "version": "1.0.0",
+  "description": "Thông báo tin nhắn, nhắc việc đến hạn và thêm nhanh việc từ trang đang xem – nối với Phần mềm 6 Quản lý công việc trên máy.",
+  "icons": {"16": "hinh/16.png", "48": "hinh/48.png", "128": "hinh/128.png"},
+  "action": {"default_popup": "popup.html", "default_title": "Quản lý công việc – 3TTAX"},
+  "background": {"service_worker": "nen.js"},
+  "permissions": ["storage", "alarms", "notifications", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:8770/*", "http://localhost:8770/*"],
+  "optional_host_permissions": ["http://*/*"]
+}

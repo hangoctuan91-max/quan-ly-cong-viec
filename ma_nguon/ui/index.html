@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quản lý công việc – 3TTAX</title>
+<link rel="icon" href="/ui/logo.png">
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<div id="dang-nhap" class="an">
+  <form class="hop-dang-nhap" id="f-dang-nhap">
+    <img src="/ui/logo_3ttax.png" alt="3TTAX" width="92" height="118">
+    <h1>Quản lý công việc</h1>
+    <p class="mo">Đăng nhập bằng tên và mã PIN của bạn</p>
+    <label>Người dùng<select id="dn-ten" required></select></label>
+    <label>Mã PIN<input id="dn-pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+    <button class="nut chinh" type="submit">Đăng nhập</button>
+    <p class="loi" id="dn-loi"></p>
+  </form>
+</div>
+
+<div id="khung" class="an">
+  <aside id="thanh-ben">
+    <div class="thuong-hieu"><img src="/ui/logo.png" alt="" width="30" height="30"><div><b>3TTAX</b><small>Quản lý công việc</small><small id="phien-ban"></small></div></div>
+    <nav id="menu"></nav>
+    <div class="toi" id="toi"></div>
+  </aside>
+  <div id="man-che"></div>
+  <main>
+    <header id="dau">
+      <button class="nut-icon chi-dt" id="mo-menu" aria-label="Menu">☰</button>
+      <h2 id="tieu-de-trang"></h2>
+      <div class="tim-nhanh"><input id="tim-nhanh" placeholder="Tìm việc, công ty, MST… (Enter)"></div>
+      <button class="nut-icon" id="nut-chup" aria-label="Chụp ảnh" title="Chụp phần mềm / màn hình rồi gửi vào chat">📸</button>
+      <button class="nut-icon" id="nut-chuong" aria-label="Thông báo">🔔<span id="so-tb" class="huy-hieu an"></span></button>
+    </header>
+    <div id="hop-tb" class="an"></div>
+    <section id="trang"></section>
+  </main>
+  <nav id="tab-duoi"></nav>
+</div>
+
+<div id="modal" class="an"><div class="modal-hop"><button class="nut-icon dong" id="modal-dong" aria-label="Đóng">✕</button><div id="modal-than"></div></div></div>
+<div id="bao-nhanh"></div>
+<script src="/ui/app.js"></script>
+</body>
+</html>

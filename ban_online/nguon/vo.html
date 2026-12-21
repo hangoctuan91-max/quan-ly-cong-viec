@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý công việc – 3TTAX</title>
+<meta name="claude:search" content="Phần mềm quản lý công việc cho nhóm kế toán: bảng việc dạng cột kéo thả, thẻ việc có hạn, người làm, công ty và mã số thuế, nhận xét, việc cần làm. Có chat nhóm và chat riêng để giao việc, nhắc hẹn, bình chọn, thả cảm xúc. Lịch nhắc việc, ghi chú theo công ty, báo cáo. Giống một bảng kanban kết hợp ứng dụng nhắn tin.">
+<link rel="icon" href="ui/logo.png">
+<link rel="stylesheet" href="ui/app.css">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access","notifications","menu-bar"]}</script>
+<style>
+#nap-online{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b3d63;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:16px}
+#nap-online .nap-hop{width:min(420px,100%);text-align:center}
+#nap-online b{font-size:22px}
+#nap-online .nap-thanh{height:8px;border-radius:4px;background:#ffffff33;overflow:hidden;margin-top:12px}
+#nap-online .nap-thanh i{display:block;height:100%;width:3%;background:#61bd4f;transition:width .4s}
+body{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+<div id="dang-nhap" class="an">
+  <form class="hop-dang-nhap" id="f-dang-nhap">
+    <img src="ui/logo_3ttax.png" alt="3TTAX" width="92" height="118">
+    <h1>Quản lý công việc</h1>
+    <p class="mo">Đang nhận diện tài khoản Claude…</p>
+    <select id="dn-ten" hidden></select><input id="dn-pin" hidden>
+    <p class="loi" id="dn-loi"></p>
+  </form>
+</div>
+
+<div id="khung" class="an">
+  <aside id="thanh-ben">
+    <div class="thuong-hieu"><img src="ui/logo.png" alt="" width="30" height="30"><div><b>3TTAX</b><small>Quản lý công việc</small><small id="phien-ban"></small></div></div>
+    <nav id="menu"></nav>
+    <div class="toi" id="toi"></div>
+  </aside>
+  <div id="man-che"></div>
+  <main>
+    <header id="dau">
+      <button class="nut-icon chi-dt" id="mo-menu" aria-label="Menu">☰</button>
+      <h2 id="tieu-de-trang"></h2>
+      <div class="tim-nhanh"><input id="tim-nhanh" placeholder="Tìm việc, công ty, MST… (Enter)"></div>
+      <button class="nut-icon" id="nut-chup" aria-label="Chụp ảnh" title="Chụp phần mềm / màn hình rồi gửi vào chat">📸</button>
+      <button class="nut-icon" id="nut-chuong" aria-label="Thông báo">🔔<span id="so-tb" class="huy-hieu an"></span></button>
+    </header>
+    <div id="hop-tb" class="an"></div>
+    <section id="trang"></section>
+  </main>
+  <nav id="tab-duoi"></nav>
+</div>
+
+<div id="modal" class="an"><div class="modal-hop"><button class="nut-icon dong" id="modal-dong" aria-label="Đóng">✕</button><div id="modal-than"></div></div></div>
+<div id="bao-nhanh"></div>
+<script src="cau_noi.js"></script>
+<script src="ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.claude/
+# bản build và bộ cài
+bo_cai/_build/
+bo_cai/dist/
+bo_cai/payload.zip
+ban_online/xuat/
+# bộ chạy Python Pyodide 0.27.7 (tải về theo README)
+ban_online/pyodide/

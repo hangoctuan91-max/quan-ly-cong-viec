@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản lý công việc – 3TTAX</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="hinh/48.png" alt=""><div><b>Quản lý công việc</b><small id="ai">3TTAX · Phần mềm 6</small></div></header>
+
+<section id="vao" hidden>
+  <label>Địa chỉ phần mềm <input id="may_chu" placeholder="http://127.0.0.1:8770"></label>
+  <label>Tên người dùng <input id="ten" autocomplete="username"></label>
+  <label>Mã PIN <input id="pin" type="password" autocomplete="current-password" inputmode="numeric"></label>
+  <button id="b-vao" class="chinh">Đăng nhập</button>
+  <p class="nho">PIN đặt trong phần mềm: Cấu hình → Người dùng. Tiện ích chỉ giữ token phiên, không lưu PIN.</p>
+</section>
+
+<section id="trong" hidden>
+  <div class="so"><span id="s-qua">0</span> quá hạn · <span id="s-nay">0</span> hôm nay · <span id="s-sap">0</span> sắp đến hạn</div>
+  <h3>Thông báo chưa đọc</h3>
+  <ul id="tb"></ul>
+  <h3>Thêm nhanh việc từ trang này</h3>
+  <input id="v-ten" placeholder="Tên việc">
+  <div class="hang"><input id="v-han" type="date"><input id="v-mst" placeholder="MST (nếu có)"></div>
+  <button id="b-them" class="chinh">＋ Thêm việc</button>
+  <div class="hang nut">
+    <button id="b-mo">Mở phần mềm</button><button id="b-doc">Đánh dấu đã đọc</button><button id="b-ra">Đăng xuất</button>
+  </div>
+</section>
+<p id="bao"></p>
+<script src="chung.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

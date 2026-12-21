@@ -1,0 +1,22 @@
+TIỆN ÍCH CHROME – QUẢN LÝ CÔNG VIỆC 3TTAX (Phần mềm 6)
+
+Cài (một lần):
+1. Mở Chrome, gõ chrome://extensions vào thanh địa chỉ.
+2. Bật "Chế độ dành cho nhà phát triển" (góc trên bên phải).
+3. Bấm "Tải tiện ích đã giải nén" và chọn thư mục tien_ich_chrome này.
+4. Ghim biểu tượng 3TTAX lên thanh công cụ (hình mảnh ghép -> ghim).
+
+Đăng nhập:
+- Phần mềm 6 phải đang chạy trên máy (hoặc máy chủ trong mạng LAN).
+- Bấm biểu tượng, gõ tên người dùng và mã PIN của chính bạn.
+- Chưa có PIN: đặt trong Phần mềm 6 ở Cấu hình -> Người dùng.
+- Tiện ích chỉ giữ token phiên. Mã PIN không được lưu.
+
+Tiện ích làm gì:
+- Mỗi phút hỏi phần mềm. Có tin nhắn mới, @nhắc tên hay nhắc việc đến lịch thì hiện thông báo của Chrome.
+- Huy hiệu trên biểu tượng là số việc quá hạn cộng số việc hạn hôm nay. Màu đỏ nghĩa là có việc quá hạn.
+- Thêm nhanh việc từ trang đang xem: tên việc lấy sẵn theo tiêu đề trang, đường dẫn trang ghi vào mô tả.
+
+An toàn:
+- Phần mềm chỉ nhận lệnh từ trang của chính nó và từ tiện ích đã đăng nhập.
+- Trang web khác không gọi được phần mềm.
