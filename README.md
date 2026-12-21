@@ -58,7 +58,7 @@ Phần mềm miễn phí hoàn toàn: không dùng thử, không seri.
 **Chạy từ mã nguồn** (Windows, Python 3.12+):
 
 ```powershell
-git clone https://github.com/__CHU__/quan-ly-cong-viec.git
+git clone https://github.com/hangoctuan91-max/quan-ly-cong-viec.git
 cd quan-ly-cong-viec
 py -3 -m pip install cryptography pyinstaller
 py -3 ma_nguon\kiem_tra_qlcv.py      # kiểm thử trên dữ liệu tạm
